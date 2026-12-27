@@ -2,7 +2,7 @@
 
 > jsMap key: `ChipGroup`
 
-一排按钮里选一个，常用来切分类。选项放不下时横向滚动。
+一排按钮里选一个，常用来切分类。选项放不下时横向滚动。两三个选项连成一条胶囊的样式，用 [SegmentedGroup](https://github.com/NovaPHPOrgUI/segmentedGroup)。
 
 ## 用法
 
@@ -41,7 +41,6 @@ git submodule add https://github.com/NovaPHPOrgUI/chipGroup src/app/static/compo
 | --- | --- |
 | `name` | 字段名，`$.form.val()` 取值和赋值时用 |
 | `value` | 初始选中的值，默认空字符串 |
-| `variant` | 不写是分开的方块；`segmented` 是连在一起的胶囊，适合两三个选项 |
 
 - 读写 `element.value` 就是读写当前选中项。脚本赋值不触发 `change`。
 - 赋一个不存在的值，结果是一个都不选，`value` 为空字符串。

@@ -40,18 +40,6 @@ mdui-chip-group > button:focus-visible {
 
 mdui-chip-group > button:disabled { opacity: 0.38; cursor: not-allowed; }
 
-mdui-chip-group[variant="segmented"] {
-    gap: 0;
-    width: fit-content;
-    max-width: 100%;
-    padding: 0.25rem;
-    box-sizing: border-box;
-    border-radius: 9999px;
-    background: rgb(var(--mdui-color-surface-container));
-}
-
-mdui-chip-group[variant="segmented"] > button { border-radius: 9999px; }
-
 mdui-chip-group > button[aria-pressed="true"] {
     color: rgb(var(--mdui-color-on-secondary-container));
     background: rgb(var(--mdui-color-secondary-container));
