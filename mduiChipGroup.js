@@ -1,5 +1,6 @@
 /**
- * 单选条：一排按钮里选一个，常用来切分类。
+ * 单选条：一排按钮里选一个，常用来切分类。variant="segmented" 是连成一条的胶囊。
+ * 宽屏放不下就换行；窄屏横向滑动，选中项自动滑到中间。
  * 选项写成原生 button 放在标签里，服务端直接渲染，不需要 JS 传数据。
  * 选中状态只存在 aria-pressed 上，不另存一份。
  */
@@ -9,9 +10,8 @@
     style.textContent = `
 mdui-chip-group {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
-    overflow-x: auto;
-    scrollbar-width: none;
 }
 
 mdui-chip-group[hidden] { display: none; }
@@ -28,7 +28,7 @@ mdui-chip-group > button {
     color: rgb(var(--mdui-color-on-surface-variant));
     background: rgb(var(--mdui-color-surface-container));
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color var(--nova-motion-duration-short4);
 }
 
 mdui-chip-group > button:hover { background: rgb(var(--mdui-color-surface-container-highest)); }
@@ -40,9 +40,40 @@ mdui-chip-group > button:focus-visible {
 
 mdui-chip-group > button:disabled { opacity: 0.38; cursor: not-allowed; }
 
+mdui-chip-group[variant="segmented"] {
+    gap: 0;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.25rem;
+    box-sizing: border-box;
+    border-radius: 9999px;
+    background: rgb(var(--mdui-color-surface-container));
+}
+
+mdui-chip-group[variant="segmented"] > button { border-radius: 9999px; }
+
 mdui-chip-group > button[aria-pressed="true"] {
     color: rgb(var(--mdui-color-on-secondary-container));
     background: rgb(var(--mdui-color-secondary-container));
+}
+
+@media (max-width: 839px) {
+    mdui-chip-group {
+        position: relative;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    mdui-chip-group > button { height: 2.5rem; }
+
+    mdui-chip-group[variant="segmented"] { width: 24rem; }
+
+    mdui-chip-group[variant="segmented"] > button { flex: 1 0 auto; }
+}
+
+@media (max-width: 839px) and (prefers-reduced-motion: no-preference) {
+    mdui-chip-group { scroll-behavior: smooth; }
 }
 `;
     document.head.append(style);
@@ -63,9 +94,8 @@ mdui-chip-group > button[aria-pressed="true"] {
         connectedCallback() {
             this.setAttribute('role', 'group');
             // 服务端没标选中项时，按 value 属性选
-            if (!this.querySelector('button[aria-pressed="true"]')) {
-                this.value = this.getAttribute('value') || '';
-            }
+            const chip = this.querySelector('button[aria-pressed="true"]');
+            this.value = chip ? chip.value : this.getAttribute('value') || '';
         }
 
         /** 所在表单 reset 时，回到初始选中的值 */
@@ -85,7 +115,9 @@ mdui-chip-group > button[aria-pressed="true"] {
         /** 脚本赋值不触发 change，和原生表单控件一致 */
         set value(v) {
             this.querySelectorAll('button').forEach((chip) => {
-                chip.setAttribute('aria-pressed', String(chip.value === String(v)));
+                const selected = chip.value === String(v);
+                chip.setAttribute('aria-pressed', String(selected));
+                if (selected) this.scrollLeft = chip.offsetLeft - (this.clientWidth - chip.offsetWidth) / 2;
             });
         }
 
