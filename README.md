@@ -19,10 +19,10 @@
 ```javascript
 window.pageLoadFiles = ['ChipGroup'];
 window.pageOnLoad = function () {
-    const group = $('mdui-chip-group')[0];
+    const $group = $('mdui-chip-group');
 
-    group.addEventListener('change', function () {
-        console.log(group.name, group.value);
+    $group.on('change', function () {
+        console.log($group.attr('name'), $group.val());
     });
 
     return false;
@@ -32,7 +32,7 @@ window.pageOnLoad = function () {
 `jsMap` 里的路径是 `/components/chipGroup/mduiChipGroup.js`，所以要装在 `static/components/chipGroup`：
 
 ```bash
-git submodule add https://github.com/NovaPHPOrgUI/chipGroup src/app/static/components/chipGroup
+php nova.phar ui add chipGroup
 ```
 
 ## 属性
